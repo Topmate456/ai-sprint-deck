@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>The AI Placement Sprint — ANTERN</title>
+    <!-- Link-preview card (WhatsApp / LinkedIn / iMessage) -->
+    <meta property="og:title" content="The AI Placement Sprint — ANTERN">
+    <meta property="og:description" content="18 weeks. Full-stack AI-Native Engineering. The curriculum, the builds, the roles it places you in — swipe through.">
+    <meta property="og:type" content="website">
+    <meta name="description" content="18 weeks. Full-stack AI-Native Engineering. The curriculum, the live builds, and the roles it places you in.">
+    <meta name="theme-color" content="#0a0a0a">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0a0a0a;
+            --text-main: #ffffff;
+            --text-muted: #a0a0a0;
+            --accent-green: #deff9a;
+            --accent-cyan: #00ffff;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Space Grotesk', sans-serif;
+            overflow: hidden;
+        }
+
+        .presentation-container {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            padding: 5rem;
+            box-sizing: border-box;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+            transform: translateY(20px);
+            pointer-events: none;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .slide.active {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+            z-index: 10;
+        }
+
+        h1, h2, h3 {
+            margin-top: 0;
+            line-height: 1.15;
+        }
+
+        h1 { font-size: 4.2rem; font-weight: 700; margin-bottom: 1rem; }
+        h2 { font-size: 2.8rem; color: var(--accent-green); margin-bottom: 1.8rem; font-weight: 700; }
+        h3 { font-size: 1.7rem; color: var(--accent-cyan); margin-bottom: 1rem; }
+
+        p, li {
+            font-size: 1.15rem;
+            line-height: 1.6;
+            color: var(--text-muted);
+        }
+
+        .text-green { color: var(--accent-green); }
+        .text-cyan { color: var(--accent-cyan); }
+        .text-white { color: var(--text-main); }
+
+        /* Layouts */
+        .title-layout {
+            text-align: center;
+            align-items: center;
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3.5rem;
+            align-items: center;
+        }
+
+        .three-column-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.75rem;
+        }
+
+        .two-by-two-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            grid-template-rows: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 2.2rem;
+            border-radius: 8px;
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+        }
+
+        .card-compact {
+            padding: 1.5rem 1.8rem;
+        }
+
+        .card-compact h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .card-compact p {
+            font-size: 0.96rem;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        .card-compact ul {
+            padding-left: 1.1rem;
+            margin: 0;
+        }
+
+        .card-compact li {
+            font-size: 0.94rem;
+            line-height: 1.45;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-compact li:last-child { margin-bottom: 0; }
+
+        .highlighted-number {
+            font-size: 8rem;
+            font-weight: 700;
+            color: var(--accent-cyan);
+            margin: 0;
+            line-height: 1;
+        }
+
+        ul {
+            padding-left: 1.4rem;
+        }
+
+        li {
+            margin-bottom: 0.85rem;
+        }
+
+        .eyebrow {
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+            font-size: 0.82rem;
+            color: var(--accent-cyan);
+            font-weight: 600;
+            display: block;
+            margin-bottom: 0.6rem;
+        }
+
+        .week-tag {
+            display: inline-block;
+            font-size: 0.78rem;
+            color: var(--bg-color);
+            background: var(--accent-green);
+            padding: 0.2rem 0.7rem;
+            border-radius: 100px;
+            font-weight: 600;
+            margin-bottom: 0.7rem;
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1.5rem;
+        }
+
+        th, td {
+            padding: 1.2rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            color: var(--accent-cyan);
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        td {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+        }
+
+        .table-compact th,
+        .table-compact td {
+            padding: 0.6rem 1rem;
+            font-size: 0.94rem;
+        }
+
+        .table-compact th { font-size: 1rem; }
+
+        /* Links */
+        .inline-link {
+            color: var(--accent-green);
+            text-decoration: none;
+            border-bottom: 1px solid var(--accent-green);
+            padding-bottom: 2px;
+            transition: color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .inline-link:hover {
+            color: var(--accent-cyan);
+            border-color: var(--accent-cyan);
+        }
+
+        .link-grid {
+            display: grid;
+            grid-template-columns: 1.6fr 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 1rem;
+            text-align: left;
+        }
+
+        .link-card {
+            display: block;
+            color: inherit;
+            text-decoration: none;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.9rem;
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+            transition: all 0.25s ease;
+        }
+
+        .link-card:hover {
+            border-color: var(--accent-green);
+            background: rgba(222, 255, 154, 0.06);
+            transform: translateY(-4px);
+        }
+
+        .link-card.featured {
+            border-color: var(--accent-cyan);
+            background: rgba(0, 255, 255, 0.06);
+        }
+
+        .link-card h3 {
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        .link-card p {
+            font-size: 0.98rem;
+            margin: 0;
+            color: var(--text-muted);
+        }
+
+        .live-dot {
+            display: inline-block;
+            width: 9px;
+            height: 9px;
+            background: var(--accent-cyan);
+            border-radius: 50%;
+            margin-right: 8px;
+            box-shadow: 0 0 8px var(--accent-cyan);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.35; }
+        }
+
+        /* Navigation */
+        .controls {
+            position: absolute;
+            bottom: 2rem;
+            right: 4rem;
+            z-index: 100;
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .progress-indicator {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            margin-right: 1rem;
+        }
+
+        button {
+            background: transparent;
+            border: 1px solid var(--accent-green);
+            color: var(--accent-green);
+            padding: 0.8rem 1.5rem;
+            font-size: 1rem;
+            font-family: 'Space Grotesk', sans-serif;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            background: var(--accent-green);
+            color: var(--bg-color);
+        }
+
+        button:disabled {
+            border-color: var(--border-color);
+            color: var(--border-color);
+            cursor: not-allowed;
+            background: transparent;
+        }
+
+        /* Ambient background */
+        .ambient-bg {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            overflow: hidden;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .slide-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .grid-lines {
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background-image:
+                linear-gradient(rgba(222, 255, 154, 0.06) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(222, 255, 154, 0.06) 1px, transparent 1px);
+            background-size: 40px 40px;
+            transform: perspective(500px) rotateX(60deg) translateY(-100px) translateZ(-200px);
+            animation: moveGrid 10s linear infinite;
+        }
+
+        @keyframes moveGrid {
+            0% { transform: perspective(500px) rotateX(60deg) translateY(0) translateZ(-200px); }
+            100% { transform: perspective(500px) rotateX(60deg) translateY(40px) translateZ(-200px); }
+        }
+
+        @media (max-width: 900px) {
+            /* Use dynamic viewport height so the bottom bar clears the mobile browser chrome */
+            .presentation-container { height: 100dvh; }
+
+            /* The clipping fix: let the ACTIVE slide scroll from the top instead of
+               vertically centering (which cut off tall slides on short screens). */
+            .slide {
+                padding: 1.8rem 1.3rem 5.6rem;   /* bottom room for the control bar */
+                justify-content: flex-start;
+                overflow-y: auto;
+                -webkit-overflow-scrolling: touch;
+                overscroll-behavior: contain;
+            }
+
+            /* Inline heading sizes need !important to be overridden on phones */
+            h1 { font-size: 2.15rem !important; }
+            h2 { font-size: 1.55rem !important; margin-bottom: 1rem; }
+            h3 { font-size: 1.15rem; }
+            p, li { font-size: 0.95rem; }
+            .eyebrow { font-size: 0.72rem; }
+
+            .two-column,
+            .three-column-grid,
+            .two-by-two-grid,
+            .link-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            .two-by-two-grid { grid-template-rows: auto; }
+
+            .card { padding: 1.4rem; }
+            .card-compact { padding: 1.15rem 1.3rem; }
+            .highlighted-number { font-size: 3.4rem !important; }
+
+            th, td { padding: 0.65rem 0.7rem; }
+            .table-compact th, .table-compact td { padding: 0.5rem 0.55rem; font-size: 0.9rem; }
+
+            /* Thumb-friendly bottom control bar */
+            .controls {
+                left: 0; right: 0; bottom: 0;
+                justify-content: center;
+                gap: 0.7rem;
+                padding: 0.7rem 1rem;
+                background: rgba(10, 10, 10, 0.92);
+                border-top: 1px solid var(--border-color);
+                -webkit-backdrop-filter: blur(8px);
+                backdrop-filter: blur(8px);
+            }
+            .progress-indicator { margin-right: 0.4rem; font-size: 0.95rem; }
+            button { padding: 0.75rem 1.5rem; font-size: 0.95rem; min-height: 46px; }
+        }
+
+        @media (max-width: 480px) {
+            .slide { padding: 1.5rem 1.05rem 5.6rem; }
+            h1 { font-size: 1.85rem !important; }
+            h2 { font-size: 1.38rem !important; }
+            h3 { font-size: 1.08rem; }
+            p, li { font-size: 0.92rem; }
+            .highlighted-number { font-size: 2.9rem !important; }
+            .card { padding: 1.2rem; }
+        }
+
+        /* Hint the browser we handle horizontal swipes ourselves */
+        .presentation-container { touch-action: pan-y; }
+
+        /* ---- Universal safety: never allow sideways overflow on any device ---- */
+        html, body { max-width: 100%; overflow-x: hidden; overscroll-behavior: none; }
+        body { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+        img, svg, table { max-width: 100%; }
+        /* Smoother momentum + no accidental page-bounce on iOS while a slide scrolls */
+        .slide { -webkit-overflow-scrolling: touch; }
+
+        /* ---- Mobile hardening: notches, safe areas, narrow tables ---- */
+        @media (max-width: 900px) {
+            .slide { overflow-x: hidden; }
+            /* Respect notch / home-indicator safe areas (iPhone X+, notched Androids) */
+            .slide {
+                padding-left: calc(1.3rem + env(safe-area-inset-left, 0px));
+                padding-right: calc(1.3rem + env(safe-area-inset-right, 0px));
+            }
+            .controls {
+                padding-bottom: calc(0.7rem + env(safe-area-inset-bottom, 0px));
+                padding-left: calc(1rem + env(safe-area-inset-left, 0px));
+                padding-right: calc(1rem + env(safe-area-inset-right, 0px));
+            }
+            /* A nowrap cell must never push the layout sideways on a narrow phone */
+            td[style*="nowrap"], th[style*="nowrap"] { white-space: normal !important; }
+            /* The Week 1->18 probability labels: wrap + shrink instead of overflowing */
+            .title-layout div[style*="space-between"] {
+                flex-wrap: wrap; justify-content: center; gap: 0.25rem 0.7rem;
+            }
+            .title-layout div[style*="space-between"] span { font-size: 0.72rem !important; }
+        }
+
+        /* ---- Extra-small phones (Galaxy S portrait, iPhone SE ~320px) ---- */
+        @media (max-width: 360px) {
+            .slide { padding: 1.35rem 0.9rem 5.6rem; }
+            h1 { font-size: 1.7rem !important; }
+            h2 { font-size: 1.3rem !important; }
+            h3 { font-size: 1.02rem; }
+            p, li { font-size: 0.9rem; }
+            .table-compact th, .table-compact td { font-size: 0.85rem; padding: 0.45rem 0.45rem; }
+            .highlighted-number { font-size: 2.6rem !important; }
+            button { padding: 0.7rem 1.05rem; font-size: 0.9rem; }
+            .progress-indicator { font-size: 0.86rem; margin-right: 0.3rem; }
+        }
+
+        /* ---- Phones in landscape: short height, tighten spacing ---- */
+        @media (max-width: 900px) and (orientation: landscape) and (max-height: 560px) {
+            .slide { padding: 1.1rem 1.3rem 4.4rem; }
+            h1 { font-size: 1.8rem !important; }
+            h2 { font-size: 1.4rem !important; margin-bottom: 0.7rem; }
+            .highlighted-number { font-size: 2.6rem !important; }
+            .controls { padding: 0.5rem 1rem calc(0.5rem + env(safe-area-inset-bottom, 0px)); }
+        }
+
+        /* ---- Very small / foldable cover screens (Galaxy Fold outer ~280px) ---- */
+        @media (max-width: 300px) {
+            .slide { padding: 1.1rem 0.7rem 5.4rem; }
+            h1 { font-size: 1.5rem !important; }
+            h2 { font-size: 1.18rem !important; }
+            h3 { font-size: 0.98rem; }
+            p, li { font-size: 0.85rem; }
+            .table-compact th, .table-compact td { font-size: 0.78rem; padding: 0.38rem 0.35rem; }
+            button { padding: 0.6rem 0.8rem; font-size: 0.84rem; }
+            .highlighted-number { font-size: 2.2rem !important; }
+        }
+
+        /* ---- Large monitors, ultrawide & 4K / smart TVs: scale up proportionally ---- */
+        @media (min-width: 2000px) { html { font-size: 18px; } }
+        @media (min-width: 2600px) { html { font-size: 20px; } }
+        @media (min-width: 3200px) { html { font-size: 23px; } }
+
+        /* ---- Respect reduced-motion (accessibility, motion sensitivity, low-power) ---- */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.001ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.001ms !important;
+            }
+            .grid-lines { animation: none !important; transform: perspective(500px) rotateX(60deg) translateZ(-200px); }
+        }
+
+        /* ---- Print / Save-as-PDF on any device: stack every slide, keep the theme ---- */
+        @media print {
+            html, body, .slide, .card, .link-card {
+                -webkit-print-color-adjust: exact; print-color-adjust: exact;
+            }
+            html, body { height: auto !important; overflow: visible !important; background: #0a0a0a !important; }
+            .presentation-container { height: auto !important; }
+            .slide {
+                position: relative !important; opacity: 1 !important; transform: none !important;
+                pointer-events: auto !important; height: auto !important; min-height: 90vh;
+                overflow: visible !important; page-break-after: always; break-after: page;
+            }
+            .controls, .ambient-bg { display: none !important; }
+        }
+
+        /* ---- Wide 4-column "role map" table: wrap within the screen on phones ---- */
+        @media (max-width: 900px) {
+            table.role-map { table-layout: fixed; width: 100%; }
+            table.role-map th, table.role-map td {
+                word-break: break-word; overflow-wrap: anywhere; vertical-align: top;
+                font-size: 0.8rem; padding: 0.45rem 0.4rem;
+            }
+            table.role-map th:nth-child(1), table.role-map td:nth-child(1) { width: 22%; }
+            table.role-map th:nth-child(2), table.role-map td:nth-child(2) { width: 24%; }
+            table.role-map th:nth-child(3), table.role-map td:nth-child(3) { width: 22%; }
+            table.role-map th:nth-child(4), table.role-map td:nth-child(4) { width: 32%; }
+        }
+        @media (max-width: 360px) {
+            table.role-map th, table.role-map td { font-size: 0.72rem; padding: 0.38rem 0.3rem; }
+        }
+    </style>
+    <noscript><style>
+        /* If JavaScript is off/blocked, reveal every slide stacked so the content still reads */
+        .slide {
+            position: relative !important; opacity: 1 !important; transform: none !important;
+            pointer-events: auto !important; height: auto !important; min-height: 100vh;
+            overflow: visible !important;
+        }
+        html, body { overflow: auto !important; height: auto !important; }
+        .controls { display: none !important; }
+    </style></noscript>
+</head>
+<body>
+
+    <div class="presentation-container" id="deck">
+
+        <!-- Slide 1: Title -->
+        <div class="slide active title-layout">
+            <div class="ambient-bg"><div class="grid-lines"></div></div>
+            <div class="slide-content">
+                <span class="eyebrow">An ANTERN Program</span>
+                <h1 class="text-white">The AI Placement Sprint</h1>
+                <h2 style="font-size: 1.9rem; color: var(--accent-cyan); margin-top: 0.5rem;">18 Weeks. Full-Stack AI-Native Engineering.</h2>
+                <p style="max-width: 800px; font-size: 1.35rem; margin-top: 2rem; font-style: italic;" class="text-white">
+                    &ldquo;AI is the new atomic bomb. We are stabilizing the reactor. The Atomic Age of Intelligence demands a new class of engineer.&rdquo;
+                </p>
+                <p style="margin-top: 2rem; font-size: 1.1rem;">
+                    <a href="https://antern.co" target="_blank" rel="noopener" class="inline-link">antern.co</a>
+                </p>
+            </div>
+        </div>
+
+        <!-- Slide 2: Vision & Philosophy -->
+        <div class="slide">
+            <span class="eyebrow">Positioning</span>
+            <h2>Vision &amp; Philosophy</h2>
+            <div class="two-column">
+                <div class="card" style="border-color: var(--accent-cyan);">
+                    <h3 class="text-cyan">The Vision</h3>
+                    <p class="text-white" style="font-size: 1.25rem; line-height: 1.6;">Not an AI course. A system for producing AI-native engineers who can walk into OpenAI, Anthropic, Palantir FDE, Cursor, Cognition, Harvey, Applied AI startups, or any SF AI startup in 2026&ndash;2030 &mdash; and be immediately dangerous.</p>
+                </div>
+                <div class="card" style="border-color: var(--accent-green);">
+                    <h3 class="text-green">The Philosophy</h3>
+                    <p class="text-white" style="font-size: 1.25rem; line-height: 1.6;">Distribution over skill. Proof of work over credentials. Systems + Product + Reasoning + Execution &mdash; not just models.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Target Roles -->
+        <div class="slide">
+            <span class="eyebrow">Positioning</span>
+            <h2 style="font-size: 2.4rem;">Where This Curriculum Places You</h2>
+            <div class="card" style="padding: 1rem 2.2rem;">
+                <table class="table-compact">
+                    <thead>
+                        <tr><th>Target Role</th><th>Companies</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td class="text-white">Applied AI Engineer</td><td>OpenAI, Anthropic, Google DeepMind</td></tr>
+                        <tr><td class="text-white">Forward Deployed Engineer (FDE)</td><td>Palantir, Scale AI, Anduril</td></tr>
+                        <tr><td class="text-white">Agent Engineer</td><td>Cognition, Imbue, LangChain</td></tr>
+                        <tr><td class="text-white">AI SWE</td><td>Cursor, Replit, Codegen</td></tr>
+                        <tr><td class="text-white">AI Infrastructure Engineer</td><td>Together AI, Fireworks, Groq</td></tr>
+                        <tr><td class="text-white">AI Product Engineer</td><td>Harvey, Perplexity, Glean</td></tr>
+                        <tr><td class="text-white">Research Engineer</td><td>OpenAI Research, Anthropic Research</td></tr>
+                        <tr><td class="text-white" style="border-bottom: none;">SF AI Startup Engineer (Seed&ndash;Series&nbsp;B)</td><td style="border-bottom: none;">Any AI-native startup</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Slide 3b: Which Role Is Yours (background -> role map) -->
+        <div class="slide">
+            <span class="eyebrow">Positioning</span>
+            <h2 style="font-size: 2.2rem; margin-bottom: 0.9rem;">Which Role Is Yours?</h2>
+            <p class="text-white" style="margin-bottom: 1rem; font-size: 1.05rem;">Your background maps to a specific role, a specific set of companies, and a specific emphasis inside the sprint.</p>
+            <div class="card" style="padding: 0.7rem 1.4rem;">
+                <table class="table-compact role-map">
+                    <thead>
+                        <tr><th>Your Background</th><th>Target Role</th><th>Companies</th><th>What We Emphasise</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td class="text-white">Backend / full-stack dev</td><td class="text-cyan">AI SWE or Agent Engineer</td><td>Cursor, Cognition, Replit</td><td>Coding agent build, PR-review agent, loop engineering</td></tr>
+                        <tr><td class="text-white">Data analyst / data scientist</td><td class="text-cyan">Applied AI Engineer</td><td>OpenAI, Anthropic, DeepMind</td><td>ML + agentic composition, Block A&ndash;B depth</td></tr>
+                        <tr><td class="text-white">DevOps / platform / SRE</td><td class="text-cyan">AI Infrastructure Engineer</td><td>Together AI, Fireworks, Groq</td><td>Serving, observability, cost control, eval-platform capstone</td></tr>
+                        <tr><td class="text-white">Consultant / client-facing eng</td><td class="text-cyan">Forward Deployed Engineer</td><td>Palantir, Scale AI</td><td>Ambiguity, verticals (hospital / legal), end-to-end ownership</td></tr>
+                        <tr><td class="text-white">Product-minded engineer</td><td class="text-cyan">AI Product Engineer</td><td>Harvey, Perplexity, Glean</td><td>Product judgment, UX, unit economics of AI</td></tr>
+                        <tr><td class="text-white">Academic / research-leaning</td><td class="text-cyan">Research Engineer</td><td>OpenAI / Anthropic Research</td><td>Paper Club, reproduction, RLHF / DPO block</td></tr>
+                        <tr><td class="text-white" style="border-bottom: none;">Restless, wants ownership</td><td class="text-cyan" style="border-bottom: none;">AI Startup Engineer</td><td style="border-bottom: none;">Seed&ndash;Series&nbsp;B startups</td><td style="border-bottom: none;">Shipping velocity, distribution, consulting rail</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Slide 4: Hiring Rubrics -->
+        <div class="slide">
+            <span class="eyebrow">Market</span>
+            <h2 style="font-size: 2.3rem; margin-bottom: 1.3rem;">What Top Companies Actually Hire For</h2>
+            <div class="two-column" style="align-items: start; gap: 3rem;">
+                <div class="card card-compact">
+                    <h3 class="text-cyan">OpenAI Hiring Rubric</h3>
+                    <table class="table-compact">
+                        <tbody>
+                            <tr><td class="text-white">Software Engineering</td><td class="text-green" style="text-align: right;">20%</td></tr>
+                            <tr><td class="text-white">Systems</td><td class="text-green" style="text-align: right;">15%</td></tr>
+                            <tr><td class="text-white">ML / LLM Fundamentals</td><td class="text-green" style="text-align: right;">15%</td></tr>
+                            <tr><td class="text-white">Agent Engineering</td><td class="text-green" style="text-align: right;">10%</td></tr>
+                            <tr><td class="text-white">Evaluation &amp; Reliability</td><td class="text-green" style="text-align: right;">10%</td></tr>
+                            <tr><td class="text-white">Research Thinking</td><td class="text-green" style="text-align: right;">10%</td></tr>
+                            <tr><td class="text-white">Communication</td><td class="text-green" style="text-align: right;">10%</td></tr>
+                            <tr><td class="text-white">Product Judgment</td><td class="text-green" style="text-align: right;">5%</td></tr>
+                            <tr><td class="text-white" style="border-bottom: none;">Originality / Taste</td><td class="text-green" style="text-align: right; border-bottom: none;">5%</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="card card-compact">
+                    <h3 class="text-green">SF AI Startup Rubric <span style="font-size: 0.95rem; color: var(--text-muted);">(Engineer #5&ndash;20)</span></h3>
+                    <table class="table-compact">
+                        <tbody>
+                            <tr><td class="text-white">Shipping Ability</td><td class="text-cyan" style="text-align: right;">25%</td></tr>
+                            <tr><td class="text-white">Product Engineering</td><td class="text-cyan" style="text-align: right;">20%</td></tr>
+                            <tr><td class="text-white">AI / LLM Knowledge</td><td class="text-cyan" style="text-align: right;">15%</td></tr>
+                            <tr><td class="text-white">Full Stack Ability</td><td class="text-cyan" style="text-align: right;">15%</td></tr>
+                            <tr><td class="text-white">Communication</td><td class="text-cyan" style="text-align: right;">10%</td></tr>
+                            <tr><td class="text-white">Taste</td><td class="text-cyan" style="text-align: right;">5%</td></tr>
+                            <tr><td class="text-white">Open Source Contribution</td><td class="text-cyan" style="text-align: right;">5%</td></tr>
+                            <tr><td class="text-white" style="border-bottom: none;">Distribution Ability</td><td class="text-cyan" style="text-align: right; border-bottom: none;">5%</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: What Top Labs Over-Index On -->
+        <div class="slide">
+            <span class="eyebrow">Market</span>
+            <h2>Beyond The Rubric</h2>
+            <p class="text-white" style="margin-bottom: 2.2rem; font-size: 1.25rem;">What each lab over-indexes on</p>
+            <div class="three-column-grid">
+                <div class="card card-compact" style="border-top: 4px solid var(--accent-green);">
+                    <h3 class="text-green">Anthropic</h3>
+                    <ul>
+                        <li>Reasoning and research thinking</li>
+                        <li>Writing clarity</li>
+                        <li>Alignment understanding</li>
+                        <li>Intellectual curiosity and depth</li>
+                    </ul>
+                </div>
+                <div class="card card-compact" style="border-top: 4px solid var(--accent-cyan);">
+                    <h3 class="text-cyan">Palantir FDE</h3>
+                    <ul>
+                        <li>Ambiguity tolerance &mdash; customer says &ldquo;my supply chain is broken,&rdquo; you solve it</li>
+                        <li>Systems thinking end-to-end</li>
+                        <li>Communication to non-technical stakeholders</li>
+                        <li>Product judgment and deployment</li>
+                    </ul>
+                </div>
+                <div class="card card-compact" style="border-top: 4px solid var(--text-main);">
+                    <h3 class="text-white">Cursor / Cognition</h3>
+                    <ul>
+                        <li>SWE skill and product taste</li>
+                        <li>AI-native workflow</li>
+                        <li>Fast iteration and shipping</li>
+                        <li>Idea &rarr; Prototype &rarr; Feedback &rarr; Iteration</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: Curriculum Architecture -->
+        <div class="slide">
+            <span class="eyebrow">Curriculum</span>
+            <h2 style="font-size: 2.3rem;">The Curriculum Architecture</h2>
+            <div class="two-column" style="align-items: start; gap: 3rem;">
+                <div>
+                    <h3 class="text-white" style="font-size: 1.3rem; margin-bottom: 0.8rem;">7 Blocks Across 18 Weeks</h3>
+                    <table class="table-compact">
+                        <tbody>
+                            <tr><td class="text-cyan" style="white-space: nowrap;">Block A &middot; Wk 1&ndash;4</td><td class="text-white">Math + ML Foundations</td></tr>
+                            <tr><td class="text-cyan" style="white-space: nowrap;">Block B &middot; Wk 5&ndash;7</td><td class="text-white">Transformers + LLM Internals</td></tr>
+                            <tr><td class="text-cyan" style="white-space: nowrap;">Block C &middot; Wk 8&ndash;10</td><td class="text-white">Systems + Backend + Data Eng.</td></tr>
+                            <tr><td class="text-cyan" style="white-space: nowrap;">Block D &middot; Wk 11&ndash;13</td><td class="text-white">LLM Engineering + RAG + Agents</td></tr>
+                            <tr><td class="text-cyan" style="white-space: nowrap;">Block E &middot; Wk 14&ndash;15</td><td class="text-white">Evaluation + Reliability + Security</td></tr>
+                            <tr><td class="text-cyan" style="white-space: nowrap;">Block F &middot; Wk 16&ndash;17</td><td class="text-white">RLHF + Agentic RL + Research</td></tr>
+                            <tr><td class="text-cyan" style="white-space: nowrap; border-bottom: none;">Block G &middot; Wk 18</td><td class="text-white" style="border-bottom: none;">Production Capstone + Hiring Sprint</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="card card-compact" style="border-color: var(--accent-green);">
+                    <h3 class="text-green">Horizontal Tracks <span style="font-size: 0.9rem; color: var(--text-muted);">(all 18 weeks)</span></h3>
+                    <ul>
+                        <li><span class="text-white">AI Coding Systems</span> &mdash; Claude Code, Cursor, Codex, Gemini CLI daily</li>
+                        <li><span class="text-white">Startup Operator</span> &mdash; ship, talk to users, write, build in public</li>
+                        <li><span class="text-white">Paper Club</span> &mdash; read &rarr; critique &rarr; reproduce &rarr; present</li>
+                        <li><span class="text-white">Failure Friday</span> &mdash; analyze a real AI failure every week</li>
+                        <li><span class="text-white">Proof of Work</span> &mdash; LinkedIn/X post every week</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 7: Weekly Rhythm -->
+        <div class="slide">
+            <span class="eyebrow">Curriculum</span>
+            <h2 style="font-size: 2.3rem;">The Weekly Rhythm</h2>
+            <p class="text-white" style="margin-bottom: 1.2rem; font-size: 1.15rem;">Every week, no exceptions:</p>
+            <div class="card" style="padding: 1rem 2.2rem;">
+                <table class="table-compact">
+                    <tbody>
+                        <tr><td class="text-white">Theory study</td><td class="text-cyan" style="text-align: right;">2 hrs</td></tr>
+                        <tr><td class="text-white">Live build session</td><td class="text-cyan" style="text-align: right;">4 hrs</td></tr>
+                        <tr><td class="text-white">Assignment / project</td><td class="text-cyan" style="text-align: right;">5&ndash;10 hrs</td></tr>
+                        <tr><td class="text-white">Case study analysis</td><td class="text-cyan" style="text-align: right;">1 hr</td></tr>
+                        <tr><td class="text-white">Weekly paper: read &rarr; critique &rarr; reproduce</td><td class="text-cyan" style="text-align: right;">2 hrs</td></tr>
+                        <tr><td class="text-white">Failure Friday analysis</td><td class="text-cyan" style="text-align: right;">1 hr</td></tr>
+                        <tr><td class="text-white">Proof of Work post</td><td class="text-cyan" style="text-align: right;">30 min</td></tr>
+                        <tr><td class="text-white" style="border-bottom: none;">Interview mapping</td><td class="text-cyan" style="text-align: right; border-bottom: none;">30 min</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p style="margin-top: 1.2rem; font-size: 0.98rem;">Weeks 1&ndash;2 Foundations &middot; Weeks 3&ndash;10 Sat = Soft Skills, Sun = Technical &amp; Projects &middot; Weeks 11&ndash;18 Job + Income Sprint &mdash; every track running simultaneously.</p>
+        </div>
+
+        <!-- Slide 8: Blocks A-C -->
+        <div class="slide">
+            <span class="eyebrow">Curriculum</span>
+            <h2 style="font-size: 2.2rem; margin-bottom: 1.3rem;">Blocks A&ndash;C: Foundations Through Systems</h2>
+            <div class="three-column-grid">
+                <div class="card card-compact">
+                    <span class="week-tag">Weeks 1&ndash;4</span>
+                    <h3 class="text-cyan">Block A<br>Math + ML Foundations</h3>
+                    <p>Probability &amp; information theory &rarr; linear algebra &amp; optimization &rarr; classical ML &rarr; deep learning, all from scratch.</p>
+                    <p class="text-white" style="margin-top: 0.6rem;">Build: a Bayesian spam classifier, a micrograd-style autograd engine, a full MLP &mdash; no sklearn.</p>
+                </div>
+                <div class="card card-compact" style="border-color: var(--accent-green);">
+                    <span class="week-tag">Weeks 5&ndash;7</span>
+                    <h3 class="text-green">Block B<br>Transformers + LLM Internals</h3>
+                    <p>From RNNs to attention to modern GPT internals: RoPE, SwiGLU, GQA, KV cache, quantization, LoRA.</p>
+                    <p class="text-white" style="margin-top: 0.6rem;">Build: GPT from scratch, trained on Tiny Shakespeare.</p>
+                </div>
+                <div class="card card-compact">
+                    <span class="week-tag">Weeks 8&ndash;10</span>
+                    <h3 class="text-cyan">Block C<br>Systems + Backend + Data</h3>
+                    <p>GPU architecture, CUDA, Flash Attention, distributed training, FastAPI, Kafka, vector DB internals.</p>
+                    <p class="text-white" style="margin-top: 0.6rem;">Where 99% of bootcamps stop. This is where the sprint begins.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 9: Blocks D-G -->
+        <div class="slide">
+            <span class="eyebrow">Curriculum</span>
+            <h2 style="font-size: 2.2rem; margin-bottom: 1.1rem;">Blocks D&ndash;G: From Engineer To Agent Builder</h2>
+            <div class="two-by-two-grid">
+                <div class="card card-compact">
+                    <span class="week-tag">Weeks 11&ndash;13</span>
+                    <h3 class="text-cyan">Block D &mdash; LLM Engineering + RAG + Agents</h3>
+                    <p>Context engineering, hybrid retrieval &amp; reranking, ReAct / planner&ndash;executor / multi-agent architectures.</p>
+                </div>
+                <div class="card card-compact" style="border-color: var(--accent-green);">
+                    <span class="week-tag">Weeks 14&ndash;15</span>
+                    <h3 class="text-green">Block E &mdash; Evaluation + Reliability + Security</h3>
+                    <p>Eval harnesses, LLM-as-judge, canary deploys, red-teaming, prompt injection defense, Raft consensus.</p>
+                </div>
+                <div class="card card-compact">
+                    <span class="week-tag">Weeks 16&ndash;17</span>
+                    <h3 class="text-cyan">Block F &mdash; RLHF + Agentic RL + Research</h3>
+                    <p>SFT &rarr; RLHF &rarr; DPO &rarr; GRPO &rarr; RLVR. Reproduce DeepSeek R1&rsquo;s reasoning approach; propose an original abstraction.</p>
+                </div>
+                <div class="card card-compact" style="border-color: var(--accent-green);">
+                    <span class="week-tag">Week 18</span>
+                    <h3 class="text-green">Block G &mdash; Production Capstone + Hiring Sprint</h3>
+                    <p>Ship a deployed system, choose a specialization track, run a structured resume-to-offer hiring sprint.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 10: Paper Club & Failure Friday -->
+        <div class="slide">
+            <span class="eyebrow">Curriculum</span>
+            <h2>Paper Club &amp; Failure Friday</h2>
+            <div class="two-column" style="align-items: start; gap: 3rem;">
+                <div>
+                    <h3 class="text-cyan">Paper Club</h3>
+                    <p style="margin-bottom: 1rem;">Every week: <span class="text-white">read &rarr; critique &rarr; reproduce &rarr; present (5 min to the cohort).</span></p>
+                    <ul style="font-size: 1.02rem; line-height: 1.5;">
+                        <li>&ldquo;Attention Is All You Need&rdquo; &mdash; Vaswani et al.</li>
+                        <li>&ldquo;LoRA: Low-Rank Adaptation&rdquo; &mdash; Hu et al.</li>
+                        <li>&ldquo;FlashAttention&rdquo; &mdash; Dao et al.</li>
+                        <li>&ldquo;ReAct: Synergizing Reasoning and Acting&rdquo; &mdash; Yao et al.</li>
+                        <li>&ldquo;Direct Preference Optimization&rdquo; &mdash; Rafailov et al.</li>
+                        <li>&ldquo;DeepSeek R1&rdquo; &mdash; plus 13 more, one per week</li>
+                    </ul>
+                </div>
+                <div class="card card-compact" style="border-color: var(--accent-green);">
+                    <h3 class="text-green">Failure Friday</h3>
+                    <p style="margin-bottom: 1rem;">Every Friday, one real AI failure, broken down:</p>
+                    <ol style="padding-left: 1.2rem; font-size: 1.02rem; line-height: 1.55; color: var(--text-muted);">
+                        <li>What happened?</li>
+                        <li>What failed technically?</li>
+                        <li>What monitoring would have caught it?</li>
+                        <li>What would you do differently?</li>
+                    </ol>
+                    <p class="text-white" style="margin-top: 1rem; font-size: 0.92rem;">Cases: Microsoft Tay &middot; AutoGPT&rsquo;s compounding-error collapse &middot; a live prompt-injection exploit &middot; a reward-hacked model</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 11: Placement & Income Execution Track -->
+        <div class="slide">
+            <span class="eyebrow">Execution</span>
+            <h2 style="font-size: 2.2rem;">The Placement &amp; Income Execution Track</h2>
+            <p style="margin-bottom: 1.3rem; font-size: 1.05rem;">Runs in parallel with the technical curriculum, every week.</p>
+            <div class="two-column" style="align-items: start; gap: 3rem;">
+                <table class="table-compact">
+                    <tbody>
+                        <tr><td class="text-cyan" style="white-space: nowrap;">Wks 3&ndash;5</td><td class="text-white">Build The Offer &mdash; position for employers <em>and</em> consulting clients; stand up your OpenClaw AI agent</td></tr>
+                        <tr><td class="text-cyan" style="white-space: nowrap;">Wks 6&ndash;8</td><td class="text-white">Generate Leads &mdash; LinkedIn authority, the SBL outreach formula, multi-channel (LinkedIn + Email + X)</td></tr>
+                        <tr><td class="text-cyan" style="white-space: nowrap;">Wks 9&ndash;10</td><td class="text-white">Close Deals &mdash; mock interviews, system design mastery, consulting deal-closing</td></tr>
+                        <tr><td class="text-cyan" style="white-space: nowrap; border-bottom: none;">Wks 11&ndash;18</td><td class="text-white" style="border-bottom: none;">Job + Income Sprint &mdash; content engine compounding, interview loops, negotiation, multi-income strategy</td></tr>
+                    </tbody>
+                </table>
+                <div class="card card-compact" style="border-color: var(--accent-green);">
+                    <h3 class="text-green">Daily Cadence</h3>
+                    <ul>
+                        <li>25 connections + 10 comments + 5 personalized DMs &mdash; every day</li>
+                        <li>Respond to all messages within 4 hours</li>
+                        <li>90 minutes daily on the current build</li>
+                        <li>SBL outreach formula, targeting 30% reply rates</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 12: Momentum -->
+        <div class="slide title-layout">
+            <span class="eyebrow">Execution</span>
+            <h2 class="highlighted-number" style="font-size: 5.6rem; margin-bottom: 0.4rem; color: var(--accent-green);">95%+</h2>
+            <h3 class="text-white" style="font-size: 1.6rem; margin-bottom: 0.5rem; font-weight: 600;">Modeled Hire Probability By Week 18</h3>
+            <p style="margin-bottom: 1.6rem;">The program&rsquo;s own tracked cohort model, Week 1 &rarr; Week 18 &mdash; see live results on the dashboard.</p>
+
+            <div style="width: 100%; max-width: 760px; margin: 0 auto 0.8rem auto; height: 170px;">
+                <svg width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 100 100">
+                    <polygon points="0,98 5.9,95 11.8,92 17.6,90 23.5,86 29.4,80 35.3,73 41.2,67 47.1,60 52.9,50 58.8,42 64.7,35 70.6,28 76.5,22 82.4,17 88.2,13 94.1,8 100,5 100,100 0,100" fill="url(#grad1)" opacity="0.5"/>
+                    <polyline points="0,98 5.9,95 11.8,92 17.6,90 23.5,86 29.4,80 35.3,73 41.2,67 47.1,60 52.9,50 58.8,42 64.7,35 70.6,28 76.5,22 82.4,17 88.2,13 94.1,8 100,5" fill="none" stroke="var(--accent-cyan)" stroke-width="2"/>
+                    <defs>
+                        <linearGradient id="grad1" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" style="stop-color:var(--accent-cyan);stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:var(--bg-color);stop-opacity:0" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <div style="display: flex; justify-content: space-between; margin-top: 0.5rem; color: var(--text-muted); font-size: 0.85rem;">
+                    <span>Wk 1 &middot; 2%</span>
+                    <span>Wk 6 &middot; 20%</span>
+                    <span>Wk 10 &middot; 50%</span>
+                    <span>Wk 14 &middot; 78%</span>
+                    <span>Wk 18 &middot; 95%+</span>
+                </div>
+            </div>
+
+            <p style="max-width: 760px; margin: 0.6rem auto 0 auto; font-size: 1.1rem;">
+                <span class="text-white" style="font-weight: 600;">0 &rarr; 4,200+ outreach messages</span> and <span class="text-white" style="font-weight: 600;">7 production projects</span> across 18 weeks.
+            </p>
+        </div>
+
+        <!-- Slide 13: Live Builds (Updated based on curriculum) -->
+        <div class="slide">
+            <span class="eyebrow">Execution</span>
+            <h2 style="font-size: 2.2rem; margin-bottom: 1.5rem;">Live Builds <span class="text-white">Portfolio</span></h2>
+            <div class="two-column" style="align-items: start; gap: 3rem;">
+                <div>
+                    <h3 class="text-cyan" style="font-size: 1.2rem;">Core Weekly Live Builds</h3>
+                    <table class="table-compact">
+                        <tbody>
+                            <tr><td class="text-white"><span class="text-cyan">Build 1</span> GPT Architecture from Scratch</td></tr>
+                            <tr><td class="text-white"><span class="text-cyan">Build 2</span> Flash Attention via CUDA/Triton</td></tr>
+                            <tr><td class="text-white"><span class="text-cyan">Build 3</span> FastAPI, Kafka &amp; Vector DB Backend</td></tr>
+                            <tr><td class="text-white"><span class="text-cyan">Build 4</span> Perplexity Clone with Hybrid RAG</td></tr>
+                            <tr><td class="text-white"><span class="text-cyan">Build 5</span> Tern Coding Agent (Temporal, ReAct)</td></tr>
+                            <tr><td class="text-white"><span class="text-cyan">Build 6</span> LLM-as-a-Judge Eval Harness</td></tr>
+                            <tr><td class="text-white" style="border-bottom: none;"><span class="text-cyan">Build 7</span> DPO / GRPO Fine-Tuned Reward Model</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="card card-compact" style="border-color: var(--accent-green);">
+                    <h3 class="text-green">Week 18 Capstone Deployments</h3>
+                    <p style="font-size: 0.95rem; margin-bottom: 1rem;">End-to-end deployed systems with ADRs and cost dashboards:</p>
+                    <ul>
+                        <li><span class="text-white">AI SWE:</span> PR Review Agent with diff comprehension</li>
+                        <li><span class="text-white">FDE:</span> Domain vertical agents (Hospital / Legal / Supply Chain)</li>
+                        <li><span class="text-white">Applied AI:</span> Research &amp; Sales Agents</li>
+                        <li><span class="text-white">AI Infra:</span> Eval Platforms &amp; LLM Gateways</li>
+                    </ul>
+                    <a href="https://www.antern.co/live-builds/" target="_blank" rel="noopener" class="link-card" style="margin-top: 1rem; padding: 1.2rem;">
+                        <h4 class="text-cyan" style="margin: 0; font-size: 1.1rem;">Explore All Live Builds &rarr;</h4>
+                        <p style="font-size: 0.85rem; margin-top: 0.2rem;">View the full gallery of deployed student projects</p>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 14: What Good Looks Like -->
+        <div class="slide">
+            <span class="eyebrow">Outcomes</span>
+            <h2 style="font-size: 2.2rem; margin-bottom: 1.1rem;">What Good Looks Like At Graduation</h2>
+            <div class="two-by-two-grid">
+                <div class="card card-compact">
+                    <h3 class="text-cyan">On A Whiteboard</h3>
+                    <p>Derive attention from scratch. Explain KV cache, RoPE, and SwiGLU without notes. Explain the RLHF &rarr; DPO &rarr; GRPO progression.</p>
+                </div>
+                <div class="card card-compact" style="border-color: var(--accent-green);">
+                    <h3 class="text-green">In Code</h3>
+                    <p>Ship a full-stack AI product solo. Build and evaluate a RAG pipeline. Run a LoRA fine-tune. Write a working GRPO training loop.</p>
+                </div>
+                <div class="card card-compact">
+                    <h3 class="text-cyan">As A Portfolio</h3>
+                    <p>18 weeks of build-in-public posts. A deployed capstone with a live demo. At least one merged OSS PR. 3&ndash;5 technical write-ups.</p>
+                </div>
+                <div class="card card-compact" style="border-color: var(--accent-green);">
+                    <h3 class="text-green">In An Interview</h3>
+                    <p>Design a system like Perplexity end-to-end. Defend architectural tradeoffs. Demonstrate research taste. Show failure analysis from real builds.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 15: Closing / Resources -->
+        <div class="slide title-layout">
+            <div class="ambient-bg"><div class="grid-lines"></div></div>
+            <div class="slide-content">
+                <h2 class="text-white" style="font-size: 2.5rem; margin-bottom: 0.7rem;">Are You Ready To Execute?</h2>
+                <p style="max-width: 700px; margin: 0 auto 2.2rem auto; font-size: 1.1rem; font-style: italic;">
+                    &ldquo;AI is the new atomic bomb. We are stabilizing the reactor.&rdquo;
+                </p>
+
+                <div class="link-grid">
+                    <a href="https://ayush488-glitch.github.io/fde-cohort-dashboard/" target="_blank" rel="noopener" class="link-card featured">
+                        <h3 class="text-cyan"><span class="live-dot"></span>Live Results Dashboard</h3>
+                        <p>Real outcomes from the FDE cohort, tracked in the open.</p>
+                    </a>
+                    <a href="https://antern.co" target="_blank" rel="noopener" class="link-card">
+                        <h3 class="text-white">antern.co</h3>
+                        <p>The main site.</p>
+                    </a>
+                    <a href="https://drive.google.com/file/d/1glicwd5zpEwl5jhsXPgILTsJyDvn_zK8/view?usp=sharing" target="_blank" rel="noopener" class="link-card">
+                        <h3 class="text-white">Full Curriculum</h3>
+                        <p>The complete 18-week roadmap.</p>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Controls -->
+        <div class="controls">
+            <span class="progress-indicator"><span id="current-slide">1</span> / <span id="total-slides">1</span></span>
+            <button id="prev-btn" disabled>&#8592; Prev</button>
+            <button id="next-btn">Next &#8594;</button>
+        </div>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const slides = document.querySelectorAll('.slide');
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            const indicator = document.getElementById('current-slide');
+            const totalIndicator = document.getElementById('total-slides');
+            let currentSlide = 0;
+
+            totalIndicator.innerText = slides.length;
+
+            function updateSlides() {
+                slides.forEach((slide, index) => {
+                    if (index === currentSlide) {
+                        slide.classList.add('active');
+                    } else {
+                        slide.classList.remove('active');
+                    }
+                });
+
+                indicator.innerText = currentSlide + 1;
+                prevBtn.disabled = currentSlide === 0;
+                nextBtn.disabled = currentSlide === slides.length - 1;
+                // Reset the new slide to its top so tall slides always start at the beginning
+                if (slides[currentSlide]) slides[currentSlide].scrollTop = 0;
+            }
+
+            function goNext() { if (currentSlide < slides.length - 1) { currentSlide++; updateSlides(); } }
+            function goPrev() { if (currentSlide > 0) { currentSlide--; updateSlides(); } }
+
+            prevBtn.addEventListener('click', () => {
+                if (currentSlide > 0) {
+                    currentSlide--;
+                    updateSlides();
+                }
+            });
+
+            nextBtn.addEventListener('click', () => {
+                if (currentSlide < slides.length - 1) {
+                    currentSlide++;
+                    updateSlides();
+                }
+            });
+
+            // Keyboard navigation
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowRight') goNext();
+                else if (e.key === 'ArrowLeft') goPrev();
+            });
+
+            // Touch / swipe navigation (mobile). Horizontal swipe = change slide;
+            // mostly-vertical gestures fall through to normal scrolling.
+            const deck = document.getElementById('deck');
+            let touchX = 0, touchY = 0;
+            deck.addEventListener('touchstart', (e) => {
+                const t = e.changedTouches[0];
+                touchX = t.clientX; touchY = t.clientY;
+            }, { passive: true });
+            deck.addEventListener('touchend', (e) => {
+                const t = e.changedTouches[0];
+                const dx = t.clientX - touchX;
+                const dy = t.clientY - touchY;
+                // Only treat as a swipe when it's clearly horizontal and long enough
+                if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.6) {
+                    if (dx < 0) goNext(); else goPrev();
+                }
+            }, { passive: true });
+        });
+    </script>
+</body>
+</html>
